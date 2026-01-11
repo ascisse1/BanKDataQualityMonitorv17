@@ -1,0 +1,72 @@
+services:
+  # Development overrides for MySQL
+  mysql:
+    environment:
+      MYSQL_ROOT_PASSWORD: rootdev
+      MYSQL_PASSWORD: devpassword
+    ports:
+      - "3306:3306"
+
+  # Development overrides for Keycloak
+  keycloak:
+    command: start-dev --import-realm
+    environment:
+      KC_LOG_LEVEL: DEBUG
+      KC_HOSTNAME_STRICT: 'false'
+      KC_HTTP_ENABLED: 'true'
+    ports:
+      - "8180:8080"
+
+  # Development overrides for Backend
+  backend:
+    build:
+      context: ./backend-java
+      dockerfile: Dockerfile
+      args:
+        - SKIP_TESTS=true
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      LOGGING_LEVEL_ROOT: DEBUG
+      LOGGING_LEVEL_COM_BSIC: DEBUG
+      SPRING_DEVTOOLS_RESTART_ENABLED: 'true'
+      DB_PASSWORD: devpassword
+      REDIS_PASSWORD: ''
+      FEATURE_LDAP: 'false'
+      JAVA_OPTS: '-Xmx512m -Xms256m -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005'
+    ports:
+      - "8080:8080"
+      - "5005:5005"
+    volumes:
+      - ./backend-java/logs:/app/logs
+
+  # Development overrides for Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      VITE_API_URL: http://localhost:8080
+      VITE_KEYCLOAK_URL: http://localhost:8180
+      NODE_ENV: development
+    ports:
+      - "5173:80"
+
+  # Development overrides for Redis
+  redis:
+    environment:
+      REDIS_PASSWORD: ''
+    ports:
+      - "6379:6379"
+
+  # Development overrides for Grafana
+  grafana:
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_LOG_LEVEL: debug
+    ports:
+      - "3000:3000"
+
+  # Development overrides for Prometheus
+  prometheus:
+    ports:
+      - "9090:9090"

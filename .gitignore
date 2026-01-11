@@ -1,0 +1,32 @@
+﻿# === Spring Boot / Java ===
+target/
+*.jar
+*.war
+*.ear
+*.class
+*.log
+
+# === Node / Frontend ===
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+.env
+.env.local
+.env.production
+
+# === Docker & DB ===
+docker/mysql-data/
+docker/redis-data/
+docker/keycloak-data/
+
+# === IDE ===
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# === OS ===
+.DS_Store
+Thumbs.db

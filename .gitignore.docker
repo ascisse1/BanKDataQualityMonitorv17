@@ -1,0 +1,33 @@
+# Docker-specific gitignore additions
+
+# Environment files (never commit secrets!)
+.env
+.env.local
+.env.*.local
+
+# Backup files
+backups/
+*.tar.gz
+*.sql
+*.rdb
+
+# Docker volumes data
+mysql-data/
+postgres-keycloak-data/
+redis-data/
+grafana-data/
+prometheus-data/
+backend-logs/
+
+# Certificates and keys
+certs/
+*.pem
+*.crt
+*.key
+
+# Logs
+*.log
+logs/
+
+# Docker Compose overrides
+docker-compose.override.yml

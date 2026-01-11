@@ -1,0 +1,17 @@
+# Configuration alternative pour éviter le conflit avec MySQL local (port 3307)
+name: bdqm
+services:
+  mysql:
+    extends:
+      file: mysql-3307.yml
+      service: mysql
+  keycloak:
+    extends:
+      file: ./keycloak.yml
+      service: keycloak
+  redis:
+    extends:
+      file: ./redis.yml
+      service: redis
+volumes:
+  redis-data-bqdm:

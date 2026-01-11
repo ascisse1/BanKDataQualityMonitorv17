@@ -1,0 +1,13 @@
+# Configuration sans MySQL Docker - utilise MySQL local
+name: bdqm
+services:
+  keycloak:
+    extends:
+      file: ./keycloak.yml
+      service: keycloak
+  redis:
+    extends:
+      file: ./redis.yml
+      service: redis
+volumes:
+  redis-data-bqdm:
